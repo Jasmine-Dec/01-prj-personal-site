@@ -117,6 +117,10 @@ li img {
 	margin: 0 auto 8px;
 }
 
+img {
+	max-width: 100%;
+}
+
 article {
 	display: inline-block;
 	width: 46%;
@@ -128,10 +132,35 @@ article {
 	border-left: 5px solid var(--accent-color);
 }
 
+/* Keep desktop cards in one row that visitors can scroll horizontally. */
+.project-list {
+	display: flex;
+	flex-wrap: nowrap;
+	gap: 16px;
+	overflow-x: auto;
+	overflow-y: hidden;
+	padding: 4px;
+}
+
+.project-list article {
+	display: block;
+	flex: 0 0 300px;
+	margin: 0;
+}
+
+.project-list:focus-visible {
+	outline: 2px solid var(--dark-color);
+	outline-offset: 4px;
+}
+
 article a,
 #contact a {
 	color: var(--link-color);
 	font-weight: bold;
+}
+
+#contact a {
+	overflow-wrap: anywhere;
 }
 
 footer {
@@ -141,15 +170,63 @@ footer {
 	text-align: center;
 }
 
-/* On small screens, let project cards use the full available width. */
+/* Make the header, navigation, and sections fit comfortably on small screens. */
 @media (max-width: 600px) {
+	header {
+		padding: 44px 16px 32px;
+	}
+
+	header img {
+		width: 125px;
+		height: 125px;
+	}
+
 	h1 {
-		font-size: 34px;
+		font-size: 32px;
+	}
+
+	nav {
+		margin-top: 20px;
+	}
+
+	nav a {
+		margin: 5px 4px;
+		padding: 8px 10px;
+	}
+
+	main {
+		width: 92%;
+	}
+
+	section {
+		padding: 36px 0;
+	}
+
+	h2 {
+		font-size: 26px;
+	}
+
+	#skills li {
+		margin-right: 10px;
+		margin-left: 10px;
+	}
+
+	.project-list {
+		flex-direction: column;
+		max-height: 70vh;
+		overflow-x: hidden;
+		overflow-y: auto;
+	}
+
+	.project-list article {
+		flex: 0 0 auto;
+		width: 100%;
 	}
 
 	article {
 		display: block;
 		width: 100%;
-		margin: 15px 0;
+		margin: 12px 0;
+		padding: 18px;
 	}
 }
